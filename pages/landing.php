@@ -280,6 +280,8 @@ html{scroll-behavior:smooth}
 .page-root .loc__link:hover svg{transform:translate(3px,-3px)}
 [dir=rtl] .page-root .loc__link:hover svg{transform:scaleX(-1) translate(3px,-3px)}
 @media (max-width:640px){.page-root .hero__scroll{display:none}}
+/* small phones: keep only the logo and the menu button */
+@media (max-width:458.98px){.page-root .nav__actions .lang,.page-root .nav__actions .btn{display:none}}
 </style>
 </head>
 <body>
@@ -396,15 +398,15 @@ html{scroll-behavior:smooth}
   </div>
   <div class="about__team">
     <div class="team__grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,200px));justify-content:center;gap:24px;">
-      <div class="team-card"><img loading="lazy" src="assets/team/ameni.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/ameni.jpg'" alt="Ameni, coach à EOS Gym Monastir" class="x"><b>Ameni</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/ameur.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/ameur.jpg'" alt="Ameur, coach à EOS Gym Monastir" class="x"><b>Ameur</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/Mouhamed.jpeg" alt="Mouhamed" class="x"><b>Salem</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/fedi.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/fedi.jpg'" alt="Fedi, coach à EOS Gym Monastir" class="x"><b>Fedi</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/selim.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/selim.jpg'" alt="Selim, coach à EOS Gym Monastir" class="x"><b>Selim</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/rami.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/rami.jpg'" alt="Rami, coach à EOS Gym Monastir" class="x"><b>Rami</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/sourour.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/sourour.jpg'" alt="Sourour, coach à EOS Gym Monastir" class="x"><b>mouhamed</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/ranim.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/ranim.jpg'" alt="Ranim, coach à EOS Gym Monastir" class="x"><b>Ranim</b><span data-i18n="team.coach">Coach</span></div>
-      <div class="team-card"><img loading="lazy" src="assets/team/samia.jpeg" onerror="this.onerror=null;this.src='assets/landing/team/samia.jpg'" alt="Samia, coach à EOS Gym Monastir" class="x"><b>Samia</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/ameni.jpeg" alt="Ameni, coach à EOS Gym Monastir" class="x"><b>Ameni</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/ameur.jpeg" alt="Ameur, coach à EOS Gym Monastir" class="x"><b>Ameur</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/Mouhamed.jpeg" alt="Mouhamed, coach à EOS Gym Monastir" class="x"><b>Mouhamed</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/fedi.jpeg" alt="Fedi, coach à EOS Gym Monastir" class="x"><b>Fedi</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/selim.jpeg" alt="Salem, coach à EOS Gym Monastir" class="x"><b>Salem</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/rami.jpeg" alt="Rami, coach à EOS Gym Monastir" class="x"><b>Rami</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/ranim.jpeg" alt="Ranim, coach à EOS Gym Monastir" class="x"><b>Ranim</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/samia.jpeg" alt="Samia, coach à EOS Gym Monastir" class="x"><b>Samia</b><span data-i18n="team.coach">Coach</span></div>
+      <div class="team-card"><img loading="lazy" src="assets/team/nourane.jpeg" alt="Nourane, coach à EOS Gym Monastir" class="x"><b>Nourane</b><span data-i18n="team.coach">Coach</span></div>
     </div>
   </div>
 </section>

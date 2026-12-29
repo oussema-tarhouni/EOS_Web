@@ -98,16 +98,17 @@
 </style>
 <script>
 (function(){
-var B="<?= BASE ?>/assets/gym/pilates-",N=[5,2,8];
+var B="<?= BASE ?>",N=["../assets/og-image.jpg","../assets/gym/pilate.jpg","../assets/gym/cours_collectfis.jpg"];
 var v=document.getElementById('auth-visual'),l=document.getElementById('auth-slide-layer'),d=document.getElementById('auth-dots');
 if(!v||!l)return;
 var w=document.createElement('div');w.id='eos-slides';
-w.innerHTML=N.map(function(n){return '<i style="background-image:url('+B+n+'.jpg)"></i>'}).join('');
+w.innerHTML=N.map(function(n){return '<i style="background-image:url('+B+n+')"></i>'}).join('');
 l.parentNode.insertBefore(w,l.nextSibling);
 var dd=document.createElement('div');dd.id='eos-dots';dd.innerHTML=N.map(function(){return '<b></b>'}).join('');
 if(d)d.parentNode.insertBefore(dd,d.nextSibling);
 var s=w.children,p=dd.children,k=0;
-var C=[["Pilates","Retrouvez équilibre et force","Un studio reformer lumineux, avec des coachs attentifs à chaque mouvement."],["Reformer","Des séances qui vous ressemblent","Reformer, Cadillac, Wunda Chair ou Barrel : choisissez votre appareil."],["Studio","Un espace pensé pour vous","Petits groupes, ambiance calme, ouvert tous les jours de 8h à 22h."]];
+    
+var C=[["Reformer","Des séances qui vous ressemblent","Reformer, Cadillac, Wunda Chair ou Barrel : choisissez votre appareil."],["Pilates","Retrouvez équilibre et force","Un studio reformer lumineux, avec des coachs attentifs à chaque mouvement."],["Studio","Un espace pensé pour vous","Petits groupes, ambiance calme, ouvert tous les jours de 8h à 22h."]];
 var cap=document.querySelector('.auth__caption'),o=['auth-caption-eyebrow','auth-caption-title','auth-caption-text'].map(function(i){return document.getElementById(i)}),n=[];
 o.forEach(function(e,i){if(!e)return;e.style.display='none';var c=document.createElement(e.tagName);c.className=e.className;c.style.transition='opacity .35s';e.parentNode.insertBefore(c,e);n[i]=c});
 function go(){var t=C[k%C.length];n.forEach(function(c){c.style.opacity=0});
