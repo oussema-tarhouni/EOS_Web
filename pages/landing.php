@@ -283,6 +283,23 @@ html{scroll-behavior:smooth}
 /* small phones: keep only the logo and the menu button */
 @media (max-width:458.98px){.page-root .nav__actions .lang,.page-root .nav__actions .btn{display:none}}
 </style>
+<style>
+/* ---- phone menu: solid full-height panel ---- */
+.page-root #mobile-menu{position:fixed;top:64px;left:0;right:0;bottom:0;overflow-y:auto;background:#0e0d0a;border-top:1px solid var(--line);padding:0 0 40px}
+.page-root #mobile-menu .wrap{gap:0!important;padding-top:4px!important}
+.page-root #mobile-menu a{display:flex;align-items:center;min-height:60px;flex:none;text-decoration:none;font-size:1.25rem;color:var(--white)!important;border-top:0!important;border-bottom:1px solid var(--line)}
+.page-root #mobile-menu a.menu-btn{justify-content:center;min-height:52px;margin-top:14px;border:1px solid var(--line);border-radius:999px;font-size:1rem}
+.page-root #mobile-menu a.menu-join{margin-top:24px;background:var(--gold);border-color:var(--gold);color:#1a1405!important}
+.page-root:has(.nav__burger.open) .nav{background:#0e0d0a}
+.page-root .nav__burger{width:44px;height:44px;padding:0 11px}
+.page-root .nav__burger-icon{display:block}
+.page-root .nav__burger-icon span{margin:5px auto;transition:transform .2s,opacity .2s}
+.page-root .nav__burger.open span span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.page-root .nav__burger.open span span:nth-child(2){opacity:0}
+.page-root .nav__burger.open span span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+html:has(.nav__burger.open){overflow:hidden}
+@media(min-width:981px){.page-root #mobile-menu{display:none!important}html:has(.nav__burger.open){overflow:auto}}
+</style>
 </head>
 <body>
 
@@ -325,7 +342,8 @@ html{scroll-behavior:smooth}
       <a href="#plans" data-i18n="nav.plans" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Abonnements</a>
       <a href="#locations" data-i18n="nav.locations" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Localisation</a>
       <a href="#membership" data-i18n="nav.membership" style="padding:12px 0; border-top:1px solid var(--line); color:var(--gray); font-weight:600;">Adhésion</a>
-      <a href="login" data-i18n="nav.login" style="padding:12px 0; border-top:1px solid var(--line); color:var(--white); font-weight:700;">Connexion</a>
+      <a href="signup" class="menu-btn menu-join" data-i18n="nav.join">Rejoindre maintenant</a>
+      <a href="login" class="menu-btn" data-i18n="nav.login">Connexion</a>
     </div>
   </div>
 </nav>
@@ -691,7 +709,9 @@ window.addEventListener('scroll',f,{passive:true});})();
     document.getElementById('lang-code').textContent=b.dataset.lang.toUpperCase();
     document.getElementById('lang-flag').textContent=b.firstElementChild.textContent;lm.style.display='none';})});
   var bg=document.getElementById('nav-burger'),mm=document.getElementById('mobile-menu');
-  if(bg)bg.addEventListener('click',function(){mm.style.display=mm.style.display==='none'?'block':'none'});
+  function sm(o){mm.style.display=o?'block':'none';bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)}
+  if(bg){bg.addEventListener('click',function(){sm(mm.style.display==='none')});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){sm(false)})});}
   document.querySelectorAll('.plans__tab').forEach(function(b){b.addEventListener('click',function(){
     document.querySelectorAll('.plans__tab').forEach(function(t){t.classList.toggle('is-active',t===b)});
     document.querySelectorAll('.plans__panel').forEach(function(p){p.classList.toggle('is-active',p.id==='panel-'+b.dataset.tab)});});});

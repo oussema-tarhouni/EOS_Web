@@ -44,6 +44,8 @@ class SignupComponent {
             phoneInput?.classList.toggle('field--invalid', !phoneValid);
             if (!name || !email || !password || password !== confirm || !phoneValid)
                 return;
+            const formError = document.getElementById('signup-error');
+            formError.classList.remove('field__error--show');
             submitBtn?.classList.add('auth-form__submit--loading');
             submitBtn.disabled = true;
             try {
@@ -52,8 +54,8 @@ class SignupComponent {
             }
             catch (err) {
                 const msg = err?.error?.error || 'Une erreur est survenue';
-                phoneError.textContent = msg;
-                phoneError.classList.add('field__error--show');
+                formError.textContent = msg;
+                formError.classList.add('field__error--show');
             }
             finally {
                 submitBtn?.classList.remove('auth-form__submit--loading');

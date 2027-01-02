@@ -39,43 +39,56 @@
       </div>
 
       <div class="auth__head">
-        <h1>Welcome back</h1>
-        <p>Log in to book classes, track your membership, and keep training. New here? <a href="<?= url('signup') ?>">Create an account</a></p>
+        <h1>Create your account</h1>
+        <p>Already a member? <a href="<?= url('login') ?>">Log in</a></p>
       </div>
 
-      <form class="auth-form" id="login-form">
-        <div id="login-error" style="display:none; color:#e5484d; margin-bottom:12px; font-size:14px;"></div>
+      <form class="auth-form" id="signup-form">
+        <div class="field__error" id="signup-error" role="alert"></div>
         <div class="field">
-          <label for="login-email">Email</label>
+          <label for="su-name">Full name</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <input id="su-name" type="text" name="name" placeholder="Your full name" required autocomplete="name" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="su-email">Email</label>
           <div class="field__control">
             <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-            <input type="email" id="login-email" name="email" placeholder="you@example.com" required autocomplete="email" />
+            <input id="su-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
           </div>
         </div>
-
-        <div class="field field--password">
-          <label for="login-password">Password</label>
+        <div class="field">
+          <label for="su-phone">Phone</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>
+            <input id="su-phone" type="tel" name="phone" inputmode="numeric" placeholder="8 digits" required autocomplete="tel-national" />
+          </div>
+          <div class="field__error" id="phone-error">Enter an 8-digit phone number</div>
+        </div>
+        <div class="field">
+          <label for="su-password">Password</label>
           <div class="field__control">
             <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
-            <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password" />
-            <button type="button" class="field__toggle" data-for="login-password" aria-label="Show password"></button>
+            <input id="su-password" type="password" name="password" placeholder="At least 8 characters" minlength="8" required autocomplete="new-password" />
+            <button type="button" class="field__toggle" data-for="su-password" aria-label="Show password"></button>
           </div>
+          <div class="strength"><span class="strength__bar"></span><span class="strength__bar"></span><span class="strength__bar"></span><span class="strength__bar"></span></div>
+          <span class="strength__label" id="strength-label"></span>
         </div>
-
-        <div class="auth-form__row">
-          <label class="checkbox">
-            <input type="checkbox" name="remember" checked />
-            <span class="checkbox__box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
-            </span>
-            Remember me
-          </label>
-          <a href="/forgot-password">Forgot password?</a>
+        <div class="field">
+          <label for="su-confirm">Confirm password</label>
+          <div class="field__control">
+            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="su-confirm" type="password" placeholder="Repeat your password" required autocomplete="new-password" />
+            <button type="button" class="field__toggle" data-for="su-confirm" aria-label="Show password"></button>
+          </div>
+          <div class="field__error" id="confirm-error">Passwords do not match</div>
         </div>
-
-        <button type="submit" class="auth-form__submit" id="login-submit">
+        <button type="submit" class="auth-form__submit" id="signup-submit">
           <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9"/></svg>
-          <span class="btn-label">Log In</span>
+          <span class="btn-label">Create account</span>
         </button>
       </form>
 
